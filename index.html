@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Scroll Quest - Code Warrior Adventure</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading">
+        <div class="loading-content">
+            <h1>Loading your quest…</h1>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Game HUD -->
+    <div id="game-hud">
+        <div class="hud-section">
+            <div class="health-bar">
+                <span>❤️ Health</span>
+                <div class="bar-container">
+                    <div id="health-fill" class="bar-fill"></div>
+                </div>
+                <span id="health-text">100/100</span>
+            </div>
+        </div>
+        <div class="hud-section">
+            <div class="exp-bar">
+                <span>⭐ EXP</span>
+                <div class="bar-container">
+                    <div id="exp-fill" class="bar-fill"></div>
+                </div>
+                <span id="level-text">Level 1</span>
+            </div>
+        </div>
+        <div class="hud-section">
+            <div class="score">
+                <span>🏆 Score: <span id="score">0</span></span>
+            </div>
+        </div>
+        <div class="hud-section">
+            <div class="inventory">
+                <span>🎒 Inventory:</span>
+                <div id="inventory-slots"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Modal -->
+    <div id="game-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">×</span>
+            <h2 id="modal-title">Challenge</h2>
+            <div id="modal-body"></div>
+            <div id="modal-actions"></div>
+        </div>
+    </div>
+
+    <!-- Combat Log -->
+    <div id="combat-log">
+        <h3>⚔️ Combat Log</h3>
+        <div id="log-messages"></div>
+    </div>
+
+    <!-- Boss Warning -->
+    <div id="boss-warning">⚠️ Boss Approaching!</div>
+
+    <!-- HUD -->
+    <div id="hud">
+        <p id="resolution"></p>
+        <p id="device"></p>
+        <p id="fps">FPS: 60</p>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over" class="game-screen">
+        <div class="screen-content">
+            <h1 id="game-over-title">Game Over</h1>
+            <p id="game-over-message">You have been defeated!</p>
+            <div class="final-stats">
+                <p>Final Score: <span id="final-score">0</span></p>
+                <p>Level Reached: <span id="final-level">1</span></p>
+            </div>
+            <button onclick="restartGame()" class="game-btn">🔄 Restart Quest</button>
+        </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="victory-screen" class="game-screen">
+        <div class="screen-content">
+            <h1>🎉 Victory!</h1>
+            <p>You have conquered the Scroll Quest!</p>
+            <div class="final-stats">
+                <p>Final Score: <span id="victory-score">0</span></p>
+                <p>Time: <span id="victory-time">00:00</span></p>
+            </div>
+            <button onclick="restartGame()" class="game-btn">🔄 Play Again</button>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <section class="section hero unlocked">
+        <h1>🗡️ Scroll Quest Adventure</h1>
+        <p>Welcome, brave adventurer! Your journey begins now.</p>
+        <div class="character-info">
+            <div class="character-avatar">🧙‍♂️</div>
+            <div class="character-stats">
+                <p>Class: Code Warrior</p>
+                <p>Skills: Debugging, Optimization, Algorithm Mastery</p>
+            </div>
+        </div>
+        <button onclick="startGame()" class="game-btn start-btn">🚀 Begin Adventure</button>
+    </section>
+
+    <section class="section locked" data-level="1">
+        <h2>Level 1: The Forest of Bugs</h2>
+        <p>Squash the bugs to clear your path!</p>
+        <div class="level-icon">🌲</div>
+        <div class="level-challenge">
+            <p>Challenge: Click the bugs before they escape!</p>
+            <button onclick="startLevel(1)" class="game-btn level-btn">� Start Level</button>
+        </div>
+    </section>
+
+    <section class="section locked" data-level="2">
+        <h2>Level 2: The Async Mountains</h2>
+        <p>Navigate the treacherous async callbacks!</p>
+        <div class="level-icon">⛰️</div>
+        <div class="level-challenge">
+            <p>Challenge: Solve the async puzzle!</p>
+            <button onclick="startLevel(2)" class="game-btn level-btn">🎮 Start Level</button>
+        </div>
+    </section>
+
+    <section class="section locked" data-level="3">
+        <h2>Level 3: The Debounce Caves</h2>
+        <p>Master the art of performance optimization!</p>
+        <div class="level-icon">🕳️</div>
+        <div class="level-challenge">
+            <p>Challenge: Optimize the performance!</p>
+            <button onclick="startLevel(3)" class="game-btn level-btn">🎮 Start Level</button>
+        </div>
+    </section>
+
+    <section class="section locked" data-level="4">
+        <h2>Level 4: The Callback Waterfall</h2>
+        <p>Survive the cascade of nested callbacks!</p>
+        <div class="level-icon">💧</div>
+        <div class="level-challenge">
+            <p>Challenge: Escape the callback hell!</p>
+            <button onclick="startLevel(4)" class="game-btn level-btn">🎮 Start Level</button>
+        </div>
+    </section>
+
+    <section class="section locked" data-level="5">
+        <h2>Level 5: The Promise Bridge</h2>
+        <p>Cross the bridge of asynchronous promises!</p>
+        <div class="level-icon">🌉</div>
+        <div class="level-challenge">
+            <p>Challenge: Fulfill the promises!</p>
+            <button onclick="startLevel(5)" class="game-btn level-btn">🎮 Start Level</button>
+        </div>
+    </section>
+
+    <section class="section locked boss" data-level="boss">
+        <h1>🐉 The Final Boss: Syntax Error</h1>
+        <p>Face the ultimate coding challenge!</p>
+        <div class="boss-stats">
+            <p>Health: <span id="boss-health">❤️❤️❤️</span></p>
+            <p>Attacks: Type Error, Reference Error, Null Exception</p>
+        </div>
+        <button onclick="startBossBattle()" class="game-btn boss-btn">⚔️ Start Boss Battle</button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
